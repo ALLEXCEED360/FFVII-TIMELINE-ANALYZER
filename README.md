@@ -10,6 +10,8 @@
 
 <h3 align="center">☞ <a href="https://ffvii-timeline-analyzer.vercel.app">New Game — open the live site</a></h3>
 
+<h3 align="center">☞ <a href="https://github.com/ALLEXCEED360/FFVII-TIMELINE-ANALYZER/releases/latest">Continue on Android — download the app</a></h3>
+
 <p align="center">
   <img alt="Node 24" src="https://img.shields.io/badge/node-24-58e0a8?style=flat-square">
   <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-6-5ccfe6?style=flat-square">
