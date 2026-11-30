@@ -926,19 +926,14 @@
   font-size: 0.78rem;
   color: var(--m-dim);
 }
-.nw-swipe {
-  display: none;
-}
 /* Short of a wide screen, the cast is a row to swipe across, so how two things are linked isn't
    buried under it. */
 @media (max-width: 63.99rem) {
-  .nw-swipe {
-    display: block;
-  }
+  /* Two and a bit cards across, the next one cut by the edge, so the row plainly goes on. */
   .nw-cast {
     grid-template-rows: repeat(2, auto);
     grid-template-columns: none;
-    grid-auto-columns: min(42vw, 10.5rem);
+    grid-auto-columns: min(calc((100% - 1.2rem) / 2.35), 10.5rem);
     grid-auto-flow: column;
     overflow-x: auto;
     overscroll-behavior-x: contain;

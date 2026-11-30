@@ -6,6 +6,7 @@ import { Artwork } from "../components/Artwork";
 import { useBackdrop } from "../components/Backdrop";
 import { ErrorMessage, Loading } from "../components/QueryState";
 import { Orb } from "../components/Orb";
+import { RowArrows } from "../components/RowArrows";
 import { TellingChoices } from "../components/TellingChoices";
 import { KIND_WORDS, MATERIA } from "../lib/kinds";
 import { ENTITY_KINDS, type EntityKind, isEntityKind, networkPath } from "../lib/paths";
@@ -133,7 +134,6 @@ export function NetworkOverviewPage() {
               ))}
             </div>
           )}
-          {cast.length > 4 && <p className="nw-text nw-swipe">Swipe across for more.</p>}
           {entities.isPending ? (
             <Loading />
           ) : entities.isError ? (
@@ -141,35 +141,42 @@ export function NetworkOverviewPage() {
           ) : cast.length === 0 ? (
             <p className="nw-text">Nothing by that name.</p>
           ) : (
-            <ul ref={row} aria-label="Whose web to see" className="nw-cast">
-              {cast.map((entity) => {
-                const picture = pictureFor(entity.id, entity.kind);
-                const materia = (MATERIA as Record<string, { color: string } | undefined>)[
-                  entity.kind
-                ];
-                return (
-                  <li key={entity.id}>
-                    <Link
-                      to={`${networkPath(entity.id)}${titlesQuery}`}
-                      className="nw-card"
-                      style={{ "--materia": materia?.color ?? "#7fd6ff" } as CSSProperties}
-                    >
-                      <span aria-hidden="true" className="nw-card-art" data-kind={picture?.kind}>
-                        {picture ? (
-                          <Artwork entry={picture} decorative />
-                        ) : (
-                          <Orb kind={entity.kind} size="2.4rem" />
-                        )}
-                      </span>
-                      <span className="nw-card-name">{entity.name}</span>
-                      <span className="nw-card-links">
-                        {entity.links === 1 ? "1 link" : `${String(entity.links)} links`}
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
+            <div className="row-arrows">
+              <ul ref={row} aria-label="Whose web to see" className="nw-cast">
+                {cast.map((entity) => {
+                  const picture = pictureFor(entity.id, entity.kind);
+                  const materia = (MATERIA as Record<string, { color: string } | undefined>)[
+                    entity.kind
+                  ];
+                  return (
+                    <li key={entity.id}>
+                      <Link
+                        to={`${networkPath(entity.id)}${titlesQuery}`}
+                        className="nw-card"
+                        style={{ "--materia": materia?.color ?? "#7fd6ff" } as CSSProperties}
+                      >
+                        <span aria-hidden="true" className="nw-card-art" data-kind={picture?.kind}>
+                          {picture ? (
+                            <Artwork entry={picture} decorative />
+                          ) : (
+                            <Orb kind={entity.kind} size="2.4rem" />
+                          )}
+                        </span>
+                        <span className="nw-card-name">{entity.name}</span>
+                        <span className="nw-card-links">
+                          {entity.links === 1 ? "1 link" : `${String(entity.links)} links`}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+              <RowArrows
+                row={row}
+                label={query ? "matches" : KIND_WORDS[kind].many.toLowerCase()}
+                watch={cast}
+              />
+            </div>
           )}
           {metrics.isError && (
             <ErrorMessage error={metrics.error} onRetry={() => void metrics.refetch()} />

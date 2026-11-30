@@ -393,3 +393,25 @@ test("on a phone, Divergence reads one step at a time, the later moments a few a
   await steps.getByRole("button", { name: /Before/ }).tap();
   await expect(page.getByRole("heading", { name: "The story so far" })).toBeVisible();
 });
+
+test("on a phone, the Network's cast row shows arrows while there's more to see @mobile", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "touch only");
+  await page.goto("/network");
+  const row = page.getByRole("list", { name: "Whose web to see" });
+  await expect(row.getByRole("link").first()).toBeVisible();
+  const more = page.getByRole("button", { name: "Show more people" });
+  const back = page.getByRole("button", { name: "Back to the first people" });
+  await expect(more).toBeVisible();
+  await expect(back).toHaveCount(0);
+  await more.tap();
+  await expect.poll(() => row.evaluate((el) => el.scrollLeft)).toBeGreaterThan(100);
+  await expect(back).toBeVisible();
+  // At the end of the row there's no more to show.
+  await row.evaluate((el) => {
+    el.scrollLeft = el.scrollWidth;
+  });
+  await expect(more).toHaveCount(0);
+});

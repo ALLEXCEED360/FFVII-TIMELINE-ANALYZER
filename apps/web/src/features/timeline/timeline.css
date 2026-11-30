@@ -306,6 +306,34 @@
   .tl-summary {
     font-size: 0.95rem;
   }
+  /* The chosen event's window spans the row, not just its left column. */
+  .tl-event > .tl-detail {
+    grid-column: 1 / -1;
+  }
+}
+
+/* A window with room (a phone on its side, a tablet): its picture and what happens on the left,
+   how each telling tells it on the right, rather than one long column. */
+@container (min-width: 38rem) {
+  .tl-detail-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+    column-gap: 1.6rem;
+    align-items: start;
+  }
+  .tl-detail-lead {
+    position: sticky;
+    top: 0.5rem;
+  }
+  .tl-window .tl-detail-art {
+    margin-right: 0;
+    border-radius: 4px 0 4px 0;
+  }
+  /* Clear of the Close button. */
+  .tl-detail-rest > :first-child {
+    margin-top: 0;
+    padding-top: 2.2rem;
+  }
 }
 
 /* ── The chosen event's panel ─────────────────────────────────────────────────────────────── */
@@ -315,6 +343,7 @@
 /* The chosen moment opens in one of the game's windows, unfolding from its middle. */
 /* It opens smoothly: unfolding from its middle as the game's windows do, without their steps. */
 .tl-window {
+  container-type: inline-size;
   transform-origin: 50% 30%;
   animation: tl-window-open 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
