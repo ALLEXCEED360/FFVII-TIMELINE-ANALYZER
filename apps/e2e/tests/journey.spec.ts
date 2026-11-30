@@ -186,7 +186,10 @@ test("on a phone, a moment on Divergence opens in a sheet where you are @mobile"
   await trilogy.tap();
   await expect(trilogy).toHaveAttribute("aria-pressed", "true");
   const moment = page.locator(".dv-branch[data-following] .dv-moment").nth(2);
-  await moment.scrollIntoViewIfNeeded();
+  // Wholly on screen: a tap on something half off the edge has the browser scroll it into view.
+  await moment.evaluate((el) => {
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+  });
   const before = await page.evaluate(() => window.scrollY);
   await moment.tap();
   const sheet = page.locator("[data-sheet]");
@@ -203,9 +206,13 @@ test("on a phone, what's chosen in the Network opens in a sheet where you are @m
 }) => {
   test.skip(!isMobile, "touch only");
   await page.goto("/network/character/cloud-strife");
+  // The web drawn, so the page has stopped growing.
+  await expect(page.locator(".nw-graph-canvas.is-settled")).toBeVisible();
   const chip = page.locator(".nw-panel .nw-chip").nth(1);
   const name = (await chip.textContent()) ?? "";
-  await chip.scrollIntoViewIfNeeded();
+  await chip.evaluate((el) => {
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+  });
   const before = await page.evaluate(() => window.scrollY);
   await chip.tap();
   const sheet = page.locator("[data-sheet]");

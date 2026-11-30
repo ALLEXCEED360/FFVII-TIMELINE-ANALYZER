@@ -364,9 +364,12 @@
   flex: 1;
   min-height: 0;
 }
+/* It fades in once its first layout has settled (GraphView.tsx). */
 .nw-graph-canvas {
   width: 100%;
   height: 100%;
+  opacity: 0;
+  transition: opacity 0.5s ease;
 }
 .nw-graph-loading {
   position: absolute;
@@ -973,11 +976,6 @@
   }
 }
 
-/* The web fades in once its first layout has settled (GraphView.tsx). */
-.nw-graph-canvas {
-  opacity: 0;
-  transition: opacity 0.5s ease;
-}
 .nw-graph-canvas.is-settled {
   opacity: 1;
 }
@@ -1074,6 +1072,7 @@
   }
   .nw-how {
     align-content: center;
+    font-size: 0.75rem;
   }
   .nw-graph-tools {
     position: static;
@@ -1082,9 +1081,6 @@
     padding: 0.4rem 0.5rem;
     border-bottom: 1px solid rgb(214 214 222 / 0.3);
     background: rgb(2 8 30 / 0.7);
-  }
-  .nw-how {
-    font-size: 0.75rem;
   }
 }
 /* A phone on its side: the web and what's chosen in it side by side, with a strip of page left

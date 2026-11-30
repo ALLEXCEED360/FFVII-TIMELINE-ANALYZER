@@ -80,12 +80,6 @@
 .classic-portrait img {
   transition: transform 0.3s ease;
 }
-.classic-member-name,
-.classic-member-stats {
-  transition:
-    transform 0.2s ease,
-    opacity 0.2s;
-}
 
 /* The game pointed at or chosen: its cover grows and glows in its colour, the
    glove points at it, its row is lit, and the other covers step back. */
@@ -137,6 +131,9 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
+  transition:
+    transform 0.2s ease,
+    opacity 0.2s;
 }
 .classic-name {
   overflow: hidden;
@@ -258,7 +255,13 @@
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
     column-gap: 0.6em;
-    padding-block: 0.2em;
+    padding: 0.2em 0.45em;
+    border-radius: 0.2em;
+    transition:
+      transform 0.4s cubic-bezier(0.3, 0, 0.3, 1),
+      background-color 0.2s,
+      box-shadow 0.2s,
+      text-shadow 0.2s;
   }
   .classic-command-go {
     display: block;
@@ -278,15 +281,6 @@
   }
   .classic-commands {
     padding-left: 0.65em;
-  }
-  .classic-command {
-    padding-inline: 0.45em;
-    border-radius: 0.2em;
-    transition:
-      transform 0.4s cubic-bezier(0.3, 0, 0.3, 1),
-      background-color 0.2s,
-      box-shadow 0.2s,
-      text-shadow 0.2s;
   }
   .classic[data-zone="commands"] .classic-command[aria-current] {
     background: linear-gradient(90deg, rgb(138 215 255 / 0.32), rgb(138 215 255 / 0.1));

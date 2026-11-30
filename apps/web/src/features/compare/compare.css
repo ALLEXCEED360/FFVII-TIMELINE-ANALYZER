@@ -141,8 +141,6 @@
 }
 .cmp-row:has(.cmp-row-button:focus-visible) {
   background-color: rgb(31 95 196 / 0.22);
-}
-.cmp-row:has(.cmp-row-button:focus-visible) {
   outline: 2px solid var(--m-accent);
   outline-offset: -2px;
 }
@@ -313,7 +311,7 @@
   margin-top: 0.5rem;
   border-top: 0;
 }
-.cmp-window :is(.cmp-sources, .cmp-note) {
+.cmp-window .cmp-sources {
   color: #c9d3ea;
 }
 .cmp-window-more {
@@ -406,12 +404,6 @@
   font-size: 0.9rem;
   line-height: 1.55;
   color: var(--m-text);
-}
-.cmp-note {
-  margin-top: 0.35rem;
-  font-size: 0.8rem;
-  font-style: italic;
-  color: #b0b9cb;
 }
 .cmp-sources {
   margin-top: 0.4rem;
@@ -540,7 +532,7 @@
 .cmp-status[data-status="not_yet_reached"] {
   color: #ffd75e;
 }
-.cmp-col :is(.cmp-sources, .cmp-note) {
+.cmp-col .cmp-sources {
   color: #c9d3ea;
 }
 .cmp-col .cmp-empty {

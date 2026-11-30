@@ -46,7 +46,7 @@ function withPath(network: MergedNetwork, path: PathResult | undefined): MergedN
   return { nodes, edges };
 }
 
-/** One thing's web of links. /network/character/cloud-strife?depth=2&titles=…&expand=…&to=…&node=… */
+/** One thing's web of links. /network/character/cloud-strife?depth=2&in=…&expand=…&to=…&node=… */
 export function NetworkPage() {
   const { kind, slug } = useParams();
   const id = idFromPath(kind, slug);
