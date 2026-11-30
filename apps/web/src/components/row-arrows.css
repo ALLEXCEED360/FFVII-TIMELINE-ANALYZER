@@ -1,0 +1,51 @@
+/* A row that scrolls sideways, with an arrow at each end that has more (RowArrows.tsx). */
+.row-arrows {
+  position: relative;
+}
+.row-arrow {
+  position: absolute;
+  top: 0;
+  bottom: 0.4rem;
+  z-index: 2;
+  display: flex;
+  width: 3.4rem;
+  align-items: center;
+  color: #fff;
+}
+.row-arrow[data-side="back"] {
+  left: 0;
+  justify-content: flex-start;
+  background: linear-gradient(90deg, rgb(8 11 18 / 0.85), transparent);
+}
+.row-arrow[data-side="more"] {
+  right: 0;
+  justify-content: flex-end;
+  background: linear-gradient(270deg, rgb(8 11 18 / 0.85), transparent);
+}
+.row-arrow svg {
+  width: 2.4rem;
+  height: 2.4rem;
+  padding: 0.35rem;
+  border: 1px solid rgb(214 214 222 / 0.7);
+  border-radius: 999px;
+  background: linear-gradient(140deg, rgb(31 95 196 / 0.95), rgb(6 26 99 / 0.95));
+  box-shadow:
+    0 0 14px rgb(138 215 255 / 0.45),
+    0 4px 12px rgb(0 0 0 / 0.5);
+}
+/* The way on nudges a few times when it first shows, to say the row goes further. */
+.row-arrow[data-side="more"] svg {
+  animation: row-arrow-nudge 1.2s ease-in-out 0.6s 3;
+}
+@keyframes row-arrow-nudge {
+  50% {
+    translate: 5px 0;
+  }
+}
+.row-arrow:focus-visible {
+  outline: none;
+}
+.row-arrow:focus-visible svg {
+  outline: 2px solid var(--m-accent);
+  outline-offset: 2px;
+}

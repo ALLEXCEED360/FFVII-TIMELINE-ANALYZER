@@ -83,9 +83,9 @@ jobs:
         if: startsWith(github.ref, 'refs/tags/v')
         env:
           GH_TOKEN: ${{ github.token }}
+        # The page's words are .github/release-notes.md, with {version} filled in.
         run: |
+          sed "s/{version}/${APP_VERSION}/g" .github/release-notes.md > "$RUNNER_TEMP/notes.md"
           gh release create "$GITHUB_REF_NAME" "$RUNNER_TEMP/FFVII-Timeline-Analyzer-${APP_VERSION}.apk" \
             --title "FFVII Timeline Analyzer $GITHUB_REF_NAME (Android)" \
-            --notes "Download the APK below and open it on your Android phone (Android 7 or later). Android asks you to allow installs from your browser or files app the first time. It needs an internet connection: the story data comes from the same server as the website, https://ffvii-timeline-analyzer.vercel.app.
-
-          A non-commercial fan project. Final Fantasy VII and its artwork and music © Square Enix."
+            --notes-file "$RUNNER_TEMP/notes.md"

@@ -6,9 +6,7 @@
 @theme {
   --color-void: #05070a;
   --color-ink: #07090c;
-  --color-night-950: #0a0d11;
   --color-night-900: #0e1217;
-  --color-night-850: #12171d;
   --color-night-800: #181e25;
   --color-night-700: #242c35;
   --color-night-600: #36414c;
@@ -17,11 +15,9 @@
   --color-steel-200: #ddd6c7;
   --color-steel-300: #bcb5a7;
   --color-steel-400: #979185;
-  --color-mako-200: #b9f7dc;
   --color-mako-300: #8ef0c6;
   --color-mako-400: #58e0a8;
   --color-mako-500: #2fc48a;
-  --color-mako-900: #0d3325;
   --color-ember-400: #ff8a7a;
 
   /* One colour per game. */

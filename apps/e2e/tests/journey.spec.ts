@@ -180,12 +180,16 @@ test("on a phone, a moment on Divergence opens in a sheet where you are @mobile"
 }) => {
   test.skip(!isMobile, "touch only");
   await page.goto("/divergence/event/jenova-calamity");
-  // Upright, one telling at a time.
+  // One step at a time, opening on the turning point; then, upright, one telling at a time.
+  await page.getByRole("button", { name: /After/ }).tap();
   const trilogy = page.getByRole("button", { name: "The Remake Trilogy", exact: true });
   await trilogy.tap();
   await expect(trilogy).toHaveAttribute("aria-pressed", "true");
   const moment = page.locator(".dv-branch[data-following] .dv-moment").nth(2);
-  await moment.scrollIntoViewIfNeeded();
+  // Wholly on screen: a tap on something half off the edge has the browser scroll it into view.
+  await moment.evaluate((el) => {
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+  });
   const before = await page.evaluate(() => window.scrollY);
   await moment.tap();
   const sheet = page.locator("[data-sheet]");
@@ -202,9 +206,13 @@ test("on a phone, what's chosen in the Network opens in a sheet where you are @m
 }) => {
   test.skip(!isMobile, "touch only");
   await page.goto("/network/character/cloud-strife");
+  // The web drawn, so the page has stopped growing.
+  await expect(page.locator(".nw-graph-canvas.is-settled")).toBeVisible();
   const chip = page.locator(".nw-panel .nw-chip").nth(1);
   const name = (await chip.textContent()) ?? "";
-  await chip.scrollIntoViewIfNeeded();
+  await chip.evaluate((el) => {
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+  });
   const before = await page.evaluate(() => window.scrollY);
   await chip.tap();
   const sheet = page.locator("[data-sheet]");
@@ -332,4 +340,78 @@ test("on a phone, the original's archive shows one disc at a time, kept on the w
   await expect(page).toHaveURL(/\/archive\/og\/.+/);
   await page.goBack();
   await expect(disc2).toHaveAttribute("aria-pressed", "true");
+});
+
+for (const sideways of [false, true]) {
+  test(`on a phone${sideways ? " on its side" : ""}, a tap in the space around a lifted command puts it back @mobile`, async ({
+    page,
+    isMobile,
+  }) => {
+    test.skip(!isMobile, "touch only");
+    if (sideways) await page.setViewportSize({ width: 863, height: 360 });
+    await page.goto("/");
+    await expect(page.locator(".classic-member-link")).toHaveCount(4);
+    const compare = page.getByRole("link", { name: "Compare", exact: true });
+    await hold(page, compare);
+    const peek = page.getByRole("dialog", { name: "Compare" });
+    await expect(peek).toBeVisible();
+    const [item, details] = await Promise.all(
+      [".peek-lifted", ".peek-details"].map((s) => page.locator(s).boundingBox()),
+    );
+    if (!item || !details) throw new Error("the windows aren't showing");
+    // A tap on a window leaves it open.
+    await page.touchscreen.tap(item.x + item.width / 2, item.y + item.height / 2);
+    await expect(peek).toBeVisible();
+    // Empty space between the windows (side by side) or beside them (stacked) closes it.
+    const gap = sideways
+      ? { x: (item.x + item.width + details.x) / 2, y: item.y + item.height / 2 }
+      : { x: details.x + 4, y: (item.y + item.height + details.y) / 2 };
+    await page.touchscreen.tap(gap.x, gap.y);
+    await expect(peek).toHaveCount(0);
+  });
+}
+
+test("on a phone, Divergence reads one step at a time, the later moments a few at a time @mobile", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "touch only");
+  await page.goto("/divergence/event/jenova-calamity");
+  const steps = page.getByRole("group", { name: "Which part to read" });
+  await expect(steps.getByRole("button", { name: /Turning point/ })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  await expect(page.getByRole("heading", { name: "The story so far" })).toHaveCount(0);
+  // Each step leads on to the next.
+  await page.getByRole("button", { name: /Next: where each telling goes/ }).tap();
+  await expect(page.getByRole("heading", { name: "Where each telling goes" })).toBeVisible();
+  const moments = page.locator(".dv-branch[data-following] .dv-moment");
+  await expect(moments).toHaveCount(8);
+  await page.getByRole("button", { name: /Show 10 more/ }).tap();
+  await expect(moments).toHaveCount(18);
+  await steps.getByRole("button", { name: /Before/ }).tap();
+  await expect(page.getByRole("heading", { name: "The story so far" })).toBeVisible();
+});
+
+test("on a phone, the Network's cast row shows arrows while there's more to see @mobile", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "touch only");
+  await page.goto("/network");
+  const row = page.getByRole("list", { name: "Whose web to see" });
+  await expect(row.getByRole("link").first()).toBeVisible();
+  const more = page.getByRole("button", { name: "Show more people" });
+  const back = page.getByRole("button", { name: "Back to the first people" });
+  await expect(more).toBeVisible();
+  await expect(back).toHaveCount(0);
+  await more.tap();
+  await expect.poll(() => row.evaluate((el) => el.scrollLeft)).toBeGreaterThan(100);
+  await expect(back).toBeVisible();
+  // At the end of the row there's no more to show.
+  await row.evaluate((el) => {
+    el.scrollLeft = el.scrollWidth;
+  });
+  await expect(more).toHaveCount(0);
 });

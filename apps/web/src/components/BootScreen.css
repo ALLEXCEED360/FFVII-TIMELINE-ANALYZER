@@ -218,6 +218,7 @@
   animation:
     title-in 1.2s ease-out 2.2s both,
     press-pulse 2.6s ease-in-out 3.4s infinite;
+  white-space: nowrap;
 }
 /* Keyboard focus shows as the hairlines brightening, not as a box round the prompt. */
 @media (max-width: 30rem) {
@@ -227,9 +228,6 @@
     letter-spacing: 0.3em;
     text-indent: 0.3em;
   }
-}
-.boot-press {
-  white-space: nowrap;
 }
 .boot-press:focus-visible {
   border-color: rgb(255 255 255 / 0.75);

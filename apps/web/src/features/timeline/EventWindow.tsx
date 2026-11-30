@@ -67,116 +67,121 @@ function EventDetails({
 
   return (
     <div className="tl-detail-body">
-      {art && (
-        // Full width, at the picture's own proportions; only a very tall one is cropped, around
-        // its focus, so it is seen whole rather than as a strip.
-        <div aria-hidden="true" className="tl-detail-art" data-kind={art.kind}>
-          <Artwork entry={art} decorative eager />
-        </div>
-      )}
-
-      <header className="tl-detail-head">
-        <h2 className="m-heading tl-detail-name">{entity.name}</h2>
-        <p className="m-label tl-detail-meta">
-          {year < 0
-            ? `${Math.abs(year).toLocaleString("en-US")} years before the story`
-            : year > 0
-              ? `${year.toLocaleString("en-US")} years after the story`
-              : entity.event?.arc.name}
-          {entity.event?.importance === 3 && <span className="tl-star"> ★ Key moment</span>}
-        </p>
-        <p className="tl-detail-text">{entity.summary}</p>
-      </header>
-
-      <section aria-labelledby="tl-games" className="tl-detail-section">
-        <h3 id="tl-games" className="m-label">
-          How each telling tells it
-        </h3>
-        <ul className="tl-tellings">
-          {TELLINGS.map((telling) => {
-            const told = TELLING[telling].titles
-              .map((title) => ({ title, a: mainAppearance(entity, title) }))
-              .filter((t) => t.a !== undefined);
-            const reached = TELLING[telling].titles.some(
-              (title) => !notYetReached(reference, title, entity.ogSegmentId),
-            );
-            return (
-              <li
-                key={telling}
-                className="tl-telling"
-                style={{ borderLeftColor: told.length > 0 ? TELLING[telling].color : undefined }}
-              >
-                <p className="tl-telling-head">
-                  <span className="m-heading">{TELLING[telling].short}</span>
-                  {told.length === 0 && (
-                    <span className="tl-telling-none">
-                      {reached ? "Not in this telling" : "Not reached yet"}
-                    </span>
-                  )}
-                </p>
-                {told.map(({ title, a }) => (
-                  <Telling
-                    key={title}
-                    title={title}
-                    appearance={a}
-                    reference={reference}
-                    named={telling === "trilogy"}
-                  />
-                ))}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
-
-      {entity.differences.length > 0 && (
-        <section aria-labelledby="tl-changes" className="tl-detail-section">
-          <h3 id="tl-changes" className="m-label">
-            What changes in the Remake Trilogy
-          </h3>
-          <ul className="tl-changes">
-            {entity.differences.map((difference) => (
-              <li key={difference.id} className="tl-detail-text">
-                {difference.magnitude === "major" && (
-                  <span className="tl-big-change">Big change · </span>
-                )}
-                {difference.summary}
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {(people.length > 0 || places.length > 0) && (
-        <section aria-labelledby="tl-who" className="tl-detail-section">
-          <h3 id="tl-who" className="m-label">
-            Who and where
-          </h3>
-          <ul className="tl-who">
-            {[...people, ...places].map((r) => (
-              <li key={r.id}>
-                <Link to={entityPath(r.other.id)} className="m-pill-link">
-                  {r.other.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      <nav aria-label="Learn more" className="tl-more">
-        <Link to={comparePath(entity.id)} className="m-row-link">
-          Compare side by side
-        </Link>
-        {action ?? (
-          <Link to={divergencePath(entity.id)} className="m-row-link">
-            See where the stories split
-          </Link>
+      {/* Its picture and what happens; then how it's told. Side by side where there's room. */}
+      <div className="tl-detail-lead">
+        {art && (
+          // Full width, at the picture's own proportions; only a very tall one is cropped, around
+          // its focus, so it is seen whole rather than as a strip.
+          <div aria-hidden="true" className="tl-detail-art" data-kind={art.kind}>
+            <Artwork entry={art} decorative eager />
+          </div>
         )}
-        <Link to={entityPath(entity.id)} className="m-row-link">
-          Everything about this event
-        </Link>
-      </nav>
+
+        <header className="tl-detail-head">
+          <h2 className="m-heading tl-detail-name">{entity.name}</h2>
+          <p className="m-label tl-detail-meta">
+            {year < 0
+              ? `${Math.abs(year).toLocaleString("en-US")} years before the story`
+              : year > 0
+                ? `${year.toLocaleString("en-US")} years after the story`
+                : entity.event?.arc.name}
+            {entity.event?.importance === 3 && <span className="tl-star"> ★ Key moment</span>}
+          </p>
+          <p className="tl-detail-text">{entity.summary}</p>
+        </header>
+      </div>
+
+      <div className="tl-detail-rest">
+        <section aria-labelledby="tl-games" className="tl-detail-section">
+          <h3 id="tl-games" className="m-label">
+            How each telling tells it
+          </h3>
+          <ul className="tl-tellings">
+            {TELLINGS.map((telling) => {
+              const told = TELLING[telling].titles
+                .map((title) => ({ title, a: mainAppearance(entity, title) }))
+                .filter((t) => t.a !== undefined);
+              const reached = TELLING[telling].titles.some(
+                (title) => !notYetReached(reference, title, entity.ogSegmentId),
+              );
+              return (
+                <li
+                  key={telling}
+                  className="tl-telling"
+                  style={{ borderLeftColor: told.length > 0 ? TELLING[telling].color : undefined }}
+                >
+                  <p className="tl-telling-head">
+                    <span className="m-heading">{TELLING[telling].short}</span>
+                    {told.length === 0 && (
+                      <span className="tl-telling-none">
+                        {reached ? "Not in this telling" : "Not reached yet"}
+                      </span>
+                    )}
+                  </p>
+                  {told.map(({ title, a }) => (
+                    <Telling
+                      key={title}
+                      title={title}
+                      appearance={a}
+                      reference={reference}
+                      named={telling === "trilogy"}
+                    />
+                  ))}
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+
+        {entity.differences.length > 0 && (
+          <section aria-labelledby="tl-changes" className="tl-detail-section">
+            <h3 id="tl-changes" className="m-label">
+              What changes in the Remake Trilogy
+            </h3>
+            <ul className="tl-changes">
+              {entity.differences.map((difference) => (
+                <li key={difference.id} className="tl-detail-text">
+                  {difference.magnitude === "major" && (
+                    <span className="tl-big-change">Big change · </span>
+                  )}
+                  {difference.summary}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        {(people.length > 0 || places.length > 0) && (
+          <section aria-labelledby="tl-who" className="tl-detail-section">
+            <h3 id="tl-who" className="m-label">
+              Who and where
+            </h3>
+            <ul className="tl-who">
+              {[...people, ...places].map((r) => (
+                <li key={r.id}>
+                  <Link to={entityPath(r.other.id)} className="m-pill-link">
+                    {r.other.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <nav aria-label="Learn more" className="tl-more">
+          <Link to={comparePath(entity.id)} className="m-row-link">
+            Compare side by side
+          </Link>
+          {action ?? (
+            <Link to={divergencePath(entity.id)} className="m-row-link">
+              See where the stories split
+            </Link>
+          )}
+          <Link to={entityPath(entity.id)} className="m-row-link">
+            Everything about this event
+          </Link>
+        </nav>
+      </div>
     </div>
   );
 }
