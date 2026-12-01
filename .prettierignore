@@ -18,3 +18,6 @@ apps/web/public/cursors/
 
 # the Android project: Capacitor's own files and the site copied into it
 apps/android/android/
+
+# the iOS project, the same
+apps/ios/ios/

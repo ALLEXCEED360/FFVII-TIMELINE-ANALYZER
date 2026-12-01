@@ -138,6 +138,8 @@ apps/
   web/          the site
   api/          read-only REST API
   e2e/          Playwright journeys and axe audits
+  android/      the Android app (Capacitor)
+  ios/          the iOS app (Capacitor)
 packages/
   shared/       schemas, titles, chronology, statuses, divergence
   data/         loads and validates data/
