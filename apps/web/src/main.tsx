@@ -21,11 +21,22 @@ const queryClient = new QueryClient({
 
 const router = createBrowserRouter(routes);
 
-// Inside the Android app, whose bridge is in place before the page loads, its own wiring.
-const capacitor = (window as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+// Inside the Android or iOS app, whose bridge is in place before the page loads, its own wiring.
+// The page is marked first, so it keeps clear of the system bars from its first frame (styles.css);
+// on iOS it's drawn under them only once the viewport asks to cover the whole screen.
+const capacitor = (
+  window as { Capacitor?: { isNativePlatform?: () => boolean; getPlatform?: () => string } }
+).Capacitor;
 if (capacitor?.isNativePlatform?.()) {
-  void import("./native/android").then(({ startAndroid }) => {
-    startAndroid(router);
+  const platform = capacitor.getPlatform?.() ?? "android";
+  document.documentElement.dataset.native = platform;
+  if (platform === "ios") {
+    document
+      .querySelector('meta[name="viewport"]')
+      ?.setAttribute("content", "width=device-width, initial-scale=1.0, viewport-fit=cover");
+  }
+  void import("./native/app").then(({ startApp }) => {
+    startApp(router, platform);
   });
 }
 

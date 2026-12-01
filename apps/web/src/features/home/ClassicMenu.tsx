@@ -99,11 +99,15 @@ const TAP_HELP = "Tap a command or a game to open it. Touch and hold to see what
 /** On touch, a press held this long only shows what a command or a game holds, and opens nothing. */
 const HOLD_MS = 400;
 
-/** A press on the menu: when it began, and whether by touch. */
-type Press = { at: number; touch: boolean } | null;
+/** A press on the menu: whether by touch, and whether held long enough to be a look. */
+type Press = { touch: boolean; held: boolean } | null;
 
-/** A touch press long enough to be a look rather than a tap. */
-const isHold = (press: Press) => press?.touch === true && performance.now() - press.at >= HOLD_MS;
+/**
+ * A touch press held long enough to be a look rather than a tap: its hold timer went off before the
+ * finger lifted. Not timed against the clock at the click, which a slow phone can deliver well
+ * after a quick tap.
+ */
+const isHold = (press: Press) => press?.held === true;
 
 /** What the bar's items do, in its order (Search, Credits). */
 const BAR_HELP = [
@@ -143,13 +147,15 @@ export function ClassicMenu() {
   };
   const pressOn = (event: ReactPointerEvent<HTMLElement>, look: (held: HTMLElement) => void) => {
     const touch = event.pointerType === "touch";
-    press.current = { at: event.timeStamp, touch };
+    const current = { touch, held: false };
+    press.current = current;
     letGo();
     if (!touch) return;
     const held = event.currentTarget;
     held.dataset.pressing = "";
     pressed.current = held;
     holding.current = window.setTimeout(() => {
+      current.held = true;
       letGo();
       if ("vibrate" in navigator) navigator.vibrate(12);
       look(held);
@@ -314,10 +320,12 @@ export function ClassicMenu() {
     const onDown = (event: PointerEvent) => {
       const i = barItemOf(event);
       const touch = event.pointerType === "touch";
-      barPress = i < 0 ? null : { index: i, at: performance.now(), touch };
+      const current = i < 0 ? null : { index: i, touch, held: false };
+      barPress = current;
       barLetGo();
-      if (i >= 0 && touch) {
+      if (current && touch) {
         barHolding = window.setTimeout(() => {
+          current.held = true;
           toBar(i, false);
         }, HOLD_MS);
       }

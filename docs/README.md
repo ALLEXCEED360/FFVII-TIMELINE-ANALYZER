@@ -19,6 +19,7 @@ Read in this order:
 | [`design.md`](design.md)                                   | How the web app looks and behaves                             |
 | [`deploy.md`](deploy.md)                                   | Putting it online: Neon, Render and Vercel, step by step      |
 | [`android.md`](android.md)                                 | The Android app: building, signing and releasing the APK      |
+| [`ios.md`](ios.md)                                         | The iOS app: building it and running it in the Simulator      |
 
 The research log — every source used and every open question — is data, in [`data/research/`](../data/research/).
 

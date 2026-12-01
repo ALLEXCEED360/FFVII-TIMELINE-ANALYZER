@@ -4,13 +4,13 @@ The site, packed into an Android app with [Capacitor](https://capacitorjs.com) (
 same build as the website, soundtrack included, reading the same API, so the story data stays current
 without a new APK; a change to the pages or the look needs a new release.
 
-| Part                     | Where                                                                                  |
-| ------------------------ | -------------------------------------------------------------------------------------- |
-| Capacitor settings       | [`apps/android/capacitor.config.ts`](../apps/android/capacitor.config.ts)              |
-| Builds the site for it   | [`apps/android/scripts/build-web.ts`](../apps/android/scripts/build-web.ts)            |
-| The Android project      | [`apps/android/android`](../apps/android/android) (generated once, then kept)          |
-| Back button, music pause | [`apps/web/src/native/android.ts`](../apps/web/src/native/android.ts), only in the app |
-| Releases                 | [`.github/workflows/android.yml`](../.github/workflows/android.yml)                    |
+| Part                     | Where                                                                          |
+| ------------------------ | ------------------------------------------------------------------------------ |
+| Capacitor settings       | [`apps/android/capacitor.config.ts`](../apps/android/capacitor.config.ts)      |
+| Builds the site for it   | [`apps/android/scripts/build-web.ts`](../apps/android/scripts/build-web.ts)    |
+| The Android project      | [`apps/android/android`](../apps/android/android) (generated once, then kept)  |
+| Back button, music pause | [`apps/web/src/native/app.ts`](../apps/web/src/native/app.ts), only in the app |
+| Releases                 | [`.github/workflows/android.yml`](../.github/workflows/android.yml)            |
 
 The launcher icon (`res/mipmap-*`) and the opening screen (`res/drawable*/splash.png`) are the Meteor
 picture `apps/android/icon/meteor.jpg`, made by `python apps/android/scripts/make_icon.py` (needs

@@ -12,6 +12,8 @@ export default defineConfig(
     "apps/web/src/api/schema.d.ts",
     // The Android project: Capacitor's own files and the site copied into it.
     "apps/android/android/**",
+    // The iOS project, the same.
+    "apps/ios/ios/**",
   ]),
 
   eslint.configs.recommended,
