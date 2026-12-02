@@ -11,3 +11,6 @@ capacitor-cordova-ios-plugins
 # Generated Config files
 App/App/capacitor.config.json
 App/App/config.xml
+
+# This Mac's signing: the Apple ID team, and its own bundle identifier (see signing.xcconfig)
+signing.local.xcconfig
