@@ -561,11 +561,12 @@
 .m-back-anchor {
   display: block;
 }
-/* Once the page has scrolled past it: the same button, floating in the corner. */
+/* Once the page has scrolled past it: the same button, floating in the corner (in the apps, clear
+   of the home indicator or navigation bar). */
 .m-back-float {
   position: fixed;
-  bottom: max(1.25rem, env(safe-area-inset-bottom));
-  left: max(1rem, env(safe-area-inset-left));
+  bottom: calc(1.25rem + var(--safe-area-inset-bottom, 0px));
+  left: calc(1rem + var(--safe-area-inset-left, 0px));
   z-index: 40;
   margin: 0;
   border-color: rgb(127 214 255 / 0.45);
@@ -602,7 +603,7 @@
     font-size: 0.85rem;
   }
   .m-back-float {
-    bottom: max(0.75rem, env(safe-area-inset-bottom));
+    bottom: calc(0.75rem + var(--safe-area-inset-bottom, 0px));
   }
   .m-title {
     font-size: 34px;
