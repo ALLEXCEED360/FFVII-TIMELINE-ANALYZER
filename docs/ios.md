@@ -12,6 +12,7 @@ needs a new one.
 | The Xcode project        | [`apps/ios/ios/App`](../apps/ios/ios/App) (generated once, then kept)     |
 | Back swipe, music pause  | [`apps/web/src/native/app.ts`](../apps/web/src/native/app.ts), in the app |
 | The back swipe's gesture | [`apps/web/src/native/edgeSwipe.ts`](../apps/web/src/native/edgeSwipe.ts) |
+| Signing                  | [`apps/ios/ios/signing.xcconfig`](../apps/ios/ios/signing.xcconfig)       |
 
 The Capacitor parts come in through Swift Package Manager (`ios/App/CapApp-SPM`, written by
 `cap sync`), so there's no CocoaPods.
@@ -31,7 +32,11 @@ Inside the app:
 - **Music** rests while the app is out of sight and picks up again on return, if it was playing.
 - **Safe areas:** the page draws under the status bar and the home indicator and keeps clear of them by
   iOS's safe areas (`env(safe-area-inset-*)`, turned on with `viewport-fit=cover` only in the app),
-  with a night-dark strip under each, as on Android. The clock and icons are light.
+  with a night-dark strip under each, as on Android. The clock and icons are light. What floats over
+  the page (search, the now-playing card, Back once it floats) keeps clear of them too.
+- **Keyboard:** the keyboard shrinks the page to the space above it, as on Android
+  ([`@capacitor/keyboard`](https://capacitorjs.com/docs/apis/keyboard), `resize: "native"`), so
+  search's list stays above the keys; iOS's ‹ › Done bar over the keys is left out.
 - Holding a link doesn't pop up iOS's link preview, so holding a command lifts it out as on Android.
 
 ## Building on this Mac
@@ -55,7 +60,27 @@ makes `apps/ios/ios/DerivedData/Build/Products/Debug-iphonesimulator/App.app`, w
 
 ## On a real iPhone
 
-Apple only lets an iPhone run apps it has signed. In Xcode, under the App target's **Signing &
-Capabilities**, choose your Apple ID as the team: with a free Apple ID the app runs on your own
+Apple only lets an iPhone run apps it has signed. With a free Apple ID the app runs on your own
 iPhone for seven days at a time; handing it to other people (TestFlight, the App Store) needs the
 Apple Developer Program.
+
+Which Apple ID signs the app (its team) belongs to whoever builds it, so it isn't in the
+repository. The project's signing settings come from `apps/ios/ios/signing.xcconfig`, which reads
+this Mac's own `apps/ios/ios/signing.local.xcconfig` if there is one (git-ignored):
+
+```
+DEVELOPMENT_TEAM = ABCDE12345
+PRODUCT_BUNDLE_IDENTIFIER = io.github.allexceed360.ffviitimeline.yourname
+```
+
+The team is the ten-character ID of your Apple ID's Personal Team. To find it, add the Apple ID
+under Xcode's **Settings → Accounts**, pick its team once under the App target's **Signing &
+Capabilities**, copy the `DEVELOPMENT_TEAM = …` line Xcode writes into `project.pbxproj` into this
+file, and discard the change to `project.pbxproj`. A free Apple ID also needs a bundle
+identifier no one else has registered, hence the second line. Set both here rather than in Xcode's
+Signing tab, which would write them into the shared project.
+
+Then, with the iPhone plugged in and Developer Mode on (**Settings → Privacy & Security**, there once
+Xcode has tried to run an app on it), pick the iPhone in Xcode and press Run. The first time, trust
+your Apple ID on the iPhone under **Settings → General → VPN & Device Management**. Seven days on,
+Run again renews it.

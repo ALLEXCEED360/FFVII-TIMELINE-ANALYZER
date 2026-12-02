@@ -4,7 +4,7 @@ import type { CapacitorConfig } from "@capacitor/cli";
 // shell, reading the same API as the website.
 const config: CapacitorConfig = {
   appId: "io.github.allexceed360.ffviitimeline",
-  appName: "FFVII Timeline",
+  appName: "FFVII Timeline Analyzer",
   webDir: "../web/dist",
   plugins: {
     // Drawn edge to edge; the page keeps clear of the status and navigation bars with the

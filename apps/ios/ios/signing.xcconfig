@@ -1,0 +1,8 @@
+// Signing for the app (the App target's settings start here; see docs/ios.md).
+// The bundle identifier is the app's own. The team, which Apple ID signs the app, belongs to whoever
+// builds it, so it isn't in the repository: each Mac sets its own in signing.local.xcconfig beside
+// this file (git-ignored), which may also give the app a bundle identifier of its own.
+PRODUCT_BUNDLE_IDENTIFIER = io.github.allexceed360.ffviitimeline
+DEVELOPMENT_TEAM =
+
+#include? "signing.local.xcconfig"

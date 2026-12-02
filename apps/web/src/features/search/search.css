@@ -1,6 +1,7 @@
 /* The search (CommandPalette.tsx): the original's windows stacked as in its menus — the name
    entry on top, the list under it, the keys at the foot — with the glove on the chosen result. */
 
+/* In the apps, clear of the status bar, the home indicator and the strips under them. */
 .sp {
   position: fixed;
   inset: 0;
@@ -8,7 +9,9 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
-  padding: max(0.75rem, 12vh) 1rem 1rem;
+  padding: calc(max(0.75rem, 12vh) + var(--safe-area-inset-top, 0px))
+    calc(1rem + var(--safe-area-inset-right, 0px)) calc(1rem + var(--safe-area-inset-bottom, 0px))
+    calc(1rem + var(--safe-area-inset-left, 0px));
 }
 .sp-shade {
   position: absolute;
@@ -21,7 +24,10 @@
   display: flex;
   width: 100%;
   max-width: 42rem;
-  max-height: min(76vh, calc(100dvh - 1.5rem));
+  max-height: min(
+    76vh,
+    calc(100dvh - 1.5rem - var(--safe-area-inset-top, 0px) - var(--safe-area-inset-bottom, 0px))
+  );
   flex-direction: column;
   gap: 0.4rem;
 }
@@ -207,10 +213,15 @@
 }
 @media (max-width: 40rem), (max-height: 30rem) {
   .sp {
-    padding: 0.75rem;
+    padding: calc(0.75rem + var(--safe-area-inset-top, 0px))
+      calc(0.75rem + var(--safe-area-inset-right, 0px))
+      calc(0.75rem + var(--safe-area-inset-bottom, 0px))
+      calc(0.75rem + var(--safe-area-inset-left, 0px));
   }
   .sp-dialog {
-    max-height: calc(100dvh - 1.5rem);
+    max-height: calc(
+      100dvh - 1.5rem - var(--safe-area-inset-top, 0px) - var(--safe-area-inset-bottom, 0px)
+    );
   }
   .sp-input {
     font-size: 22px;

@@ -519,10 +519,11 @@
 }
 
 /* ── The now-playing card: bottom right, as in a sports game's menus ─────────────────────── */
+/* In the apps, clear of the home indicator or navigation bar and the strip under it. */
 .np-card {
   position: fixed;
-  right: 1.25rem;
-  bottom: 1.25rem;
+  right: calc(1.25rem + var(--safe-area-inset-right, 0px));
+  bottom: calc(1.25rem + var(--safe-area-inset-bottom, 0px));
   z-index: 45;
   display: flex;
   width: min(24rem, calc(100vw - 2rem));
@@ -636,8 +637,8 @@
 /* On a phone, a slim card that leaves the menu clear. */
 @media (max-width: 52rem), (max-height: 30rem) {
   .np-card {
-    right: 0.75rem;
-    bottom: 0.75rem;
+    right: calc(0.75rem + var(--safe-area-inset-right, 0px));
+    bottom: calc(0.75rem + var(--safe-area-inset-bottom, 0px));
     width: min(17rem, calc(100vw - 1.5rem));
     gap: 0.6rem;
     padding: 0.4rem 0.7rem 0.4rem 0.4rem;
@@ -664,6 +665,6 @@
   }
   /* Above Back, once it floats in the corner, rather than over it. */
   body:has(.m-back-float) .np-card {
-    bottom: 4.25rem;
+    bottom: calc(4.25rem + var(--safe-area-inset-bottom, 0px));
   }
 }
